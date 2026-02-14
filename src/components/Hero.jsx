@@ -2,24 +2,25 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaReact, FaDatabase, FaRobot, FaCode } from 'react-icons/fa';
 import { SiTailwindcss, SiJavascript, SiNextdotjs } from 'react-icons/si';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
 
     // Configuration for the rotating icons
     const icons = [
-        { Icon: SiNextdotjs, color: "#000000" },   // Next.js (Black/White)
-        { Icon: SiTailwindcss, color: "#06B6D4" }, // Tailwind
-        { Icon: FaDatabase, color: "#336791" },    // SQL (Generic Database icon)
-        { Icon: FaReact, color: "#61DAFB" },       // React
+        { Icon: SiNextdotjs, color: "#2F4156" },   // Next.js (Navy)
+        { Icon: SiTailwindcss, color: "#567C8D" }, // Tailwind (Teal)
+        { Icon: FaDatabase, color: "#2F4156" },    // SQL (Navy)
+        { Icon: FaReact, color: "#567C8D" },       // React (Teal)
         { Icon: SiJavascript, color: "#F7DF1E" },  // JavaScript
         { Icon: FaRobot, color: "#FF5722" },       // AI Tool (Robot Icon)
     ];
 
     return (
-        <div id="home" className="relative bg-white pt-24 pb-12 overflow-hidden min-h-screen flex items-center">
+        <div id="home" className="relative bg-background pt-24 pb-12 overflow-hidden min-h-screen flex items-center">
 
-            {/* Side Bars */}
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-8 md:w-16 h-48 md:h-64 bg-primary hidden lg:block"></div>
+            {/* Side Bars - Using Accent Color */}
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-8 md:w-16 h-48 md:h-64 bg-accent hidden lg:block rounded-r-full opacity-50"></div>
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
                 <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
@@ -32,14 +33,14 @@ const Hero = () => {
                             transition={{ duration: 0.6 }}
                             className="mb-4"
                         >
-                            <h2 className="text-3xl md:text-5xl font-black text-secondary uppercase tracking-tighter mb-2">
-                                HI THERE!
+                            <h2 className="text-xl md:text-2xl font-medium text-secondary tracking-widest uppercase mb-2 font-sans">
+                                Hello, I am
                             </h2>
                             <motion.div
                                 initial={{ width: 0 }}
                                 animate={{ width: 64 }}
                                 transition={{ delay: 0.5, duration: 0.8 }}
-                                className="h-1 bg-primary ml-1"
+                                className="h-0.5 bg-secondary ml-1"
                             />
                         </motion.div>
 
@@ -47,19 +48,11 @@ const Hero = () => {
                             initial={{ opacity: 0, x: -50 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.2, duration: 0.8 }}
-                            className="text-5xl md:text-7xl font-bold text-secondary mb-6 tracking-tight"
+                            className="text-6xl md:text-8xl font-serif font-bold text-primary mb-6 tracking-tight leading-none"
                         >
-                            <span className="text-secondary">I'M</span>{' '}
-                            <span className="text-transparent relative" style={{ WebkitTextStroke: "2px #FFC107" }}>
-                                VAIBHAV
-                                <motion.span
-                                    className="absolute top-0 left-0 text-primary opacity-0"
-                                    animate={{ opacity: [0, 1, 0] }}
-                                    transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
-                                    style={{ WebkitTextStroke: "0px" }}
-                                >
-                                    VAIBHAV
-                                </motion.span>
+                            <span className="text-primary">Vaibhav</span>{' '}
+                            <span className="text-transparent relative block text-4xl md:text-6xl mt-2 font-sans font-light text-secondary">
+                                Backend Architect
                             </span>
                         </motion.h1>
 
@@ -69,32 +62,32 @@ const Hero = () => {
                             transition={{ delay: 0.4, duration: 0.8 }}
                             className="flex flex-col items-start gap-2 mb-8"
                         >
-                            <span className="bg-primary px-3 py-1 font-bold text-sm tracking-widest uppercase text-secondary">
-                                BACKEND ARCHITECT
-                            </span>
-                            <span className="bg-black text-white px-3 py-1 font-bold text-xs tracking-widest uppercase">
-                                FULL STACK DEVELOPER
-                            </span>
+
                         </motion.div>
 
                         <motion.p
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.6, duration: 0.8 }}
-                            className="mt-4 text-gray-500 text-sm md:text-base max-w-lg leading-relaxed mb-8"
+                            className="mt-4 text-primary/70 text-base md:text-lg max-w-lg leading-relaxed mb-8 font-light"
                         >
                             Specializing in scalable backend systems, high-performance APIs, and modern web architectures.
-                            Let's build technology that drives your business forward.
+                            Building technology that drives logical business value.
                         </motion.p>
 
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
+
                             transition={{ delay: 0.8, duration: 0.6 }}
+                            className="flex gap-4"
                         >
-                            <a href="#about" className="inline-block bg-black text-white text-sm font-bold px-8 py-3 rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 uppercase tracking-wider shadow-lg">
+                            {/* <a href="#about" className="inline-block bg-primary text-white text-sm font-bold px-8 py-3 rounded-full hover:bg-secondary transition-all transform hover:scale-105 uppercase tracking-wider shadow-lg">
                                 Discover More
-                            </a>
+                            </a> */}
+                            <Link to="/contact" className="inline-block border-2 border-primary text-primary text-sm font-bold px-8 py-3 rounded-full  transition-all transform hover:scale-105 uppercase tracking-wider shadow-lg">
+                                Contact Me
+                            </Link>
                         </motion.div>
                     </div>
 
@@ -109,16 +102,16 @@ const Hero = () => {
                                 initial={{ scale: 0.8, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
                                 transition={{ duration: 0.8 }}
-                                className="relative z-20 w-[240px] h-[240px] md:w-[350px] md:h-[350px] rounded-full flex items-center justify-center group"
+                                className="relative z-20 w-[240px] h-[240px] md:w-[350px] md:h-[350px] rounded-full flex items-center justify-center group bg-white shadow-2xl"
                             >
                                 {/* Code Icon - Using solid primary color without gradient overlay */}
-                                <FaCode className="relative z-10 text-primary w-32 h-32 md:w-48 md:h-48 drop-shadow-glow" />
+                                <FaCode className="relative z-10 text-primary w-32 h-32 md:w-48 md:h-48 drop-shadow-sm" />
 
                                 {/* Subtle pulse animation for the icon */}
                                 <motion.div
-                                    className="absolute inset-0 bg-primary opacity-10 rounded-full"
-                                    animate={{ scale: [1, 1.1, 1] }}
-                                    transition={{ duration: 2, repeat: Infinity }}
+                                    className="absolute inset-0 bg-accent/30 rounded-full"
+                                    animate={{ scale: [1, 1.05, 1] }}
+                                    transition={{ duration: 4, repeat: Infinity }}
                                 />
                             </motion.div>
 
@@ -126,13 +119,13 @@ const Hero = () => {
                             <motion.div
                                 className="absolute inset-[0px] md:inset-[0px] rounded-full z-10"
                                 animate={{ rotate: 360 }}
-                                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
                             >
                                 {/* Ring Border */}
-                                <div className="absolute inset-0 rounded-full border border-gray-200"></div>
+                                <div className="absolute inset-0 rounded-full border border-accent/50"></div>
 
                                 {/* Active Arc Segment */}
-                                <div className="absolute inset-0 rounded-full border-t-2 border-r-2 border-primary opacity-50" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 50%)' }}></div>
+                                <div className="absolute inset-0 rounded-full border-t-2 border-r-2 border-secondary opacity-60" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 50%)' }}></div>
                             </motion.div>
 
                             {/* 
@@ -142,7 +135,7 @@ const Hero = () => {
                             <motion.div
                                 className="absolute inset-[-25px] md:inset-[-45px] rounded-full z-20 pointer-events-none"
                                 animate={{ rotate: 360 }}
-                                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
                             >
                                 {icons.map((item, index) => {
                                     const angleStep = 360 / icons.length;
@@ -160,11 +153,11 @@ const Hero = () => {
                                         >
                                             {/* The Icon itself - sits at the "top" of this spoke */}
                                             <motion.div
-                                                className="w-12 h-12 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center shadow-xl border border-gray-100 text-2xl md:text-3xl"
+                                                className="w-12 h-12 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center shadow-lg border border-accent/30 text-2xl md:text-3xl"
                                                 style={{ color: item.color }}
                                                 // Counter-rotate to keep icon upright
                                                 animate={{ rotate: -360 }}
-                                                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                                                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
                                             >
                                                 <item.Icon />
                                             </motion.div>

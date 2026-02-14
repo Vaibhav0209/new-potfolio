@@ -42,7 +42,7 @@ const About = () => {
                     <h2 className="text-4xl md:text-5xl font-serif text-secondary leading-tight mb-8">
                         Core Pillars of<br />Excellence.
                     </h2>
-                    <p className="text-gray-500 leading-relaxed text-lg">
+                    <p className="text-primary/60 leading-relaxed text-lg">
                         Systemic stability is not accidental. It is the result of rigorous planning, governance, and technical mastery.
                         I bring a holistic approach to development, merging backend logic with creative design.
                     </p>
@@ -50,14 +50,14 @@ const About = () => {
 
                 {/* Right Side: 2x2 Grid */}
                 <div className="lg:w-2/3 w-full">
-                    <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-gray-100">
+                    <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-slate-100">
                         {pillars.map((item, index) => (
-                            <div key={index} className="p-10 border-b border-r border-gray-100 hover:bg-gray-50 transition-colors group">
+                            <div key={index} className="p-10 border-b border-r border-slate-100 hover:bg-background transition-colors group">
                                 <div className="w-10 h-10 text-primary mb-6 group-hover:scale-110 transition-transform">
                                     {item.icon}
                                 </div>
                                 <h3 className="text-xl font-serif text-secondary mb-3">{item.title}</h3>
-                                <p className="text-sm text-gray-500 leading-relaxed">
+                                <p className="text-sm text-primary/60 leading-relaxed">
                                     {item.desc}
                                 </p>
                             </div>

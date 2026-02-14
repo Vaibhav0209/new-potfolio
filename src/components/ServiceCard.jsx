@@ -2,7 +2,7 @@ import React from 'react';
 
 const ServiceCard = ({ title, items, icon }) => {
     return (
-        <div className="bg-white p-8 border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-300 group relative overflow-hidden">
+        <div className="bg-white p-8 border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300 group relative overflow-hidden">
             {/* Yellow accent corner */}
             <div className="absolute top-0 right-0 w-16 h-16 bg-primary/10 rounded-bl-full group-hover:bg-primary transition-colors duration-300"></div>
 
@@ -14,7 +14,7 @@ const ServiceCard = ({ title, items, icon }) => {
 
             <ul className="space-y-3">
                 {items.map((item, index) => (
-                    <li key={index} className="flex items-center text-gray-500 text-sm">
+                    <li key={index} className="flex items-center text-primary/60 text-sm">
                         <span className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></span>
                         {item}
                     </li>

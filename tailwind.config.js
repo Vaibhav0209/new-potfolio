@@ -7,16 +7,16 @@ export default {
     theme: {
         extend: {
             colors: {
-                // User requested easy color modification.
-                // Change these hex values to update the site's theme.
-                primary: '#FFC107', // Amber/Yellow from the design
-                secondary: '#1F2937', // Dark Gray/Black
-                accent: '#F3F4F6', // Light Gray/White
-                'text-dark': '#111827',
-                'text-light': '#FFFFFF',
+                // Navy & Beige Palette (User Requested)
+                primary: '#2F4156',   // Navy (Brand/Heading)
+                secondary: '#567C8D', // Teal (Accent/Button)
+                accent: '#CBD9E6',    // Sky Blue (Subtle BG)
+                background: '#F5EFEB',// Beige (Main BG)
+                surface: '#FFFFFF',   // White (Cards)
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
+                sans: ['Outfit', 'sans-serif'],
+                serif: ['Playfair Display', 'serif'],
             },
         },
     },

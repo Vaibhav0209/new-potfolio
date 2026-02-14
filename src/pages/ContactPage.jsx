@@ -16,7 +16,7 @@ const ContactPage = () => {
                     <h1 className="text-5xl md:text-7xl font-black text-secondary mb-6 tracking-tight">
                         Get In <span className="text-primary">Touch</span>
                     </h1>
-                    <p className="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto">
+                    <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto">
                         Have a project in mind? Let's talk about how we can work together.
                     </p>
                 </motion.div>
@@ -39,7 +39,7 @@ const ContactPage = () => {
                                     <FaEnvelope size={18} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Email</p>
+                                    <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Email</p>
                                     <p className="text-lg font-bold text-secondary">hello@vaibhav.dev</p>
                                 </div>
                             </div>
@@ -49,7 +49,7 @@ const ContactPage = () => {
                                     <FaPhoneAlt size={18} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Phone</p>
+                                    <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Phone</p>
                                     <p className="text-lg font-bold text-secondary">+91 98765 43210</p>
                                 </div>
                             </div>
@@ -59,7 +59,7 @@ const ContactPage = () => {
                                     <FaMapMarkerAlt size={18} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Location</p>
+                                    <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Location</p>
                                     <p className="text-lg font-bold text-secondary">Remote / Hubli, India</p>
                                 </div>
                             </div>
@@ -71,7 +71,7 @@ const ContactPage = () => {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="bg-gray-50 p-8 md:p-10 rounded-3xl"
+                        className="bg-slate-50 p-8 md:p-10 rounded-3xl"
                     >
                         <h2 className="text-2xl font-bold text-secondary mb-6">Send a Message</h2>
 
@@ -81,7 +81,7 @@ const ContactPage = () => {
                                 <input
                                     type="text"
                                     placeholder="Your name"
-                                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                 />
                             </div>
 
@@ -90,7 +90,7 @@ const ContactPage = () => {
                                 <input
                                     type="email"
                                     placeholder="your@email.com"
-                                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                 />
                             </div>
 
@@ -99,7 +99,7 @@ const ContactPage = () => {
                                 <input
                                     type="text"
                                     placeholder="How can I help?"
-                                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                 />
                             </div>
 
@@ -108,7 +108,7 @@ const ContactPage = () => {
                                 <textarea
                                     rows="4"
                                     placeholder="Tell me about your project..."
-                                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
+                                    className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
                                 ></textarea>
                             </div>
 

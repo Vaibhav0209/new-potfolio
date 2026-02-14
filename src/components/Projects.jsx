@@ -57,7 +57,7 @@ const Projects = () => {
                             <div className="transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500">
                                 <span className="text-primary font-black text-xs uppercase tracking-widest mb-2 block">{project.category}</span>
                                 <h3 className="text-3xl font-bold text-white mb-4">{project.title}</h3>
-                                <p className="text-gray-300 mb-8 max-w-md">{project.desc}</p>
+                                <p className="text-slate-300 mb-8 max-w-md">{project.desc}</p>
 
                                 <div className="flex gap-4">
                                     <button className="p-3 bg-primary text-secondary rounded-full hover:bg-white transition-colors">

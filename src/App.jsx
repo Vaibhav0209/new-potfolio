@@ -10,7 +10,7 @@ import ServicesPage from './pages/ServicesPage';
 function App() {
   return (
     <Router>
-      <div className="font-sans antialiased text-gray-900 bg-white selection:bg-primary selection:text-black min-h-screen flex flex-col">
+      <div className="font-sans antialiased text-primary bg-background selection:bg-secondary selection:text-white min-h-screen flex flex-col">
         <ScrollToTop />
         <Navbar />
         <div className="flex-grow">

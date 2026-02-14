@@ -27,7 +27,7 @@ const ParallaxSection = ({ service, index }) => {
             {/* Background Narrative Parallax */}
             <motion.div
                 style={{ y: yBgText }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[18vw] font-black whitespace-nowrap pointer-events-none select-none text-gray-100/60 z-0 tracking-tighter"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[18vw] font-black whitespace-nowrap pointer-events-none select-none text-slate-100/60 z-0 tracking-tighter"
             >
                 {service.id.toUpperCase()}
             </motion.div>
@@ -54,7 +54,7 @@ const ParallaxSection = ({ service, index }) => {
                         <span className="text-primary italic font-light">{service.title.split(' ').slice(1).join(' ')}</span>
                     </h2>
 
-                    <p className="text-gray-400 text-2xl leading-relaxed mb-12 max-w-3xl font-medium">
+                    <p className="text-slate-400 text-2xl leading-relaxed mb-12 max-w-3xl font-medium">
                         {service.longDesc}
                     </p>
 
@@ -63,7 +63,7 @@ const ParallaxSection = ({ service, index }) => {
                             <div key={i} className="flex flex-col gap-2 group cursor-default">
                                 <div className="w-8 h-1 bg-primary/20 group-hover:w-full group-hover:bg-primary transition-all duration-500"></div>
                                 <span className="text-secondary font-black text-xs uppercase tracking-widest">{feature.name}</span>
-                                <span className="text-gray-400 text-[10px] font-bold uppercase">{feature.desc}</span>
+                                <span className="text-slate-400 text-[10px] font-bold uppercase">{feature.desc}</span>
                             </div>
                         ))}
                     </div>
@@ -87,7 +87,7 @@ const ParallaxSection = ({ service, index }) => {
                 >
                     <div className="relative aspect-[4/5] md:aspect-square">
                         {/* The Large Visual Container */}
-                        <div className="absolute inset-0 bg-white rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden group">
+                        <div className="absolute inset-0 bg-white rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden group">
                             {/* The Real Image the user asked for */}
                             <img
                                 src={service.image}
@@ -116,7 +116,7 @@ const ParallaxSection = ({ service, index }) => {
                             className="absolute -bottom-10 -right-10 bg-secondary text-white p-10 rounded-[3rem] shadow-2xl border-4 border-white hidden lg:block"
                         >
                             <span className="text-primary text-4xl font-black block mb-1">99%</span>
-                            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Success Rate</span>
+                            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Success Rate</span>
                         </motion.div>
                     </div>
                 </motion.div>
@@ -260,7 +260,7 @@ const ServicesPage = () => {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.4 }}
-                                className="text-gray-400 text-2xl md:text-4xl font-medium leading-relaxed max-w-3xl"
+                                className="text-slate-400 text-2xl md:text-4xl font-medium leading-relaxed max-w-3xl"
                             >
                                 Delivering high-end technical solutions with architectural precision. We are the engineering partner for visionaries.
                             </motion.p>
@@ -273,11 +273,11 @@ const ServicesPage = () => {
                             >
                                 <div className="bg-white/5 backdrop-blur-md p-10 rounded-[3.5rem] border border-white/10 flex-1">
                                     <span className="block text-primary text-6xl font-black mb-2 tracking-tighter">10+</span>
-                                    <span className="text-gray-400 font-black uppercase text-[10px] tracking-[0.2em] leading-none">Global Experts</span>
+                                    <span className="text-slate-400 font-black uppercase text-[10px] tracking-[0.2em] leading-none">Global Experts</span>
                                 </div>
                                 <div className="bg-primary/5 backdrop-blur-md p-10 rounded-[3.5rem] border border-primary/20 flex-1">
                                     <span className="block text-white text-6xl font-black mb-2 tracking-tighter">24/7</span>
-                                    <span className="text-gray-400 font-black uppercase text-[10px] tracking-[0.2em] leading-none">Live Support</span>
+                                    <span className="text-slate-400 font-black uppercase text-[10px] tracking-[0.2em] leading-none">Live Support</span>
                                 </div>
                             </motion.div>
                         </div>

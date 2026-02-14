@@ -1,7 +1,7 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Section from './Section';
-import { FaQuoteLeft, FaStar } from 'react-icons/fa';
+import { FaQuoteLeft, FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 const testimonials = [
     {
@@ -35,61 +35,130 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
-    return (
-        <Section id="testimonials" title="What Clients Say" subtitle="Testimonials" className="bg-gray-50 overflow-hidden">
-            <div className="relative">
-                {/* Infinite Scrolling Marquee Effect */}
-                <div className="flex gap-6 overflow-hidden py-10">
-                    <motion.div
-                        className="flex gap-6 flex-nowrap"
-                        animate={{
-                            x: [0, -1032], // Adjust base on card width + gap
-                        }}
-                        transition={{
-                            duration: 30,
-                            repeat: Infinity,
-                            ease: "linear",
-                        }}
-                    >
-                        {/* Duplicate list to create seamless loop */}
-                        {[...testimonials, ...testimonials].map((testimonial, index) => (
-                            <div
-                                key={index}
-                                className="flex-shrink-0 w-[300px] md:w-[450px] bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow duration-300 relative group"
-                            >
-                                <div className="absolute top-6 right-8 text-primary/20 group-hover:text-primary transition-colors">
-                                    <FaQuoteLeft size={40} />
-                                </div>
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [itemsPerPage, setItemsPerPage] = useState(1);
 
-                                <div className="flex gap-1 mb-4">
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth >= 768) {
+                setItemsPerPage(2);
+            } else {
+                setItemsPerPage(1);
+            }
+        };
+
+        handleResize(); // Initial check
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const nextTestimonial = () => {
+        setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    };
+
+    const prevTestimonial = () => {
+        setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    };
+
+    // Auto-play
+    useEffect(() => {
+        const interval = setInterval(nextTestimonial, 6000);
+        return () => clearInterval(interval);
+    }, [currentIndex]);
+
+    // Get visible items based on current index and items per page
+    const visibleTestimonials = [];
+    for (let i = 0; i < itemsPerPage; i++) {
+        visibleTestimonials.push(testimonials[(currentIndex + i) % testimonials.length]);
+    }
+
+    return (
+        <Section id="testimonials" title="Client Stories" subtitle="Testimonials" className="bg-background relative overflow-hidden py-32">
+
+            {/* Background Decor */}
+            <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-accent/20 rounded-bl-[10rem] -z-10 blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-secondary/10 rounded-tr-[10rem] -z-10 blur-3xl"></div>
+
+            <div className="relative z-10 max-w-7xl mx-auto px-4">
+
+                {/* Carousel Container */}
+                <div className="flex gap-8 justify-center min-h-[400px]">
+                    <AnimatePresence mode="wait">
+                        {visibleTestimonials.map((testimonial, i) => (
+                            <motion.div
+                                key={`${currentIndex}-${i}`} // Unique key to trigger animation
+                                initial={{ opacity: 0, x: 50 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -50 }}
+                                transition={{ duration: 0.5, ease: "easeInOut" }}
+                                className="w-full md:w-1/2 bg-white p-10 md:p-12 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 relative group overflow-hidden flex flex-col"
+                            >
+                                {/* Decorative Top Border */}
+                                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-secondary to-primary transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+
+                                {/* Quote Icon */}
+                                <FaQuoteLeft className="text-secondary/20 text-6xl absolute top-8 right-8 group-hover:text-secondary/40 transition-colors duration-500" />
+
+                                {/* Stars */}
+                                <div className="flex gap-1 mb-8">
                                     {[...Array(testimonial.rating)].map((_, i) => (
-                                        <FaStar key={i} className="text-primary w-4 h-4" />
+                                        <FaStar key={i} className="text-secondary w-5 h-5 shadow-sm" />
                                     ))}
                                 </div>
 
-                                <p className="text-gray-600 mb-8 italic leading-relaxed text-lg">
+                                {/* Content */}
+                                <p className="font-serif text-xl md:text-2xl text-primary leading-relaxed mb-10 italic relative z-10 flex-grow">
                                     "{testimonial.content}"
                                 </p>
 
-                                <div className="flex items-center gap-4">
-                                    <img
-                                        src={testimonial.image}
-                                        alt={testimonial.name}
-                                        className="w-14 h-14 rounded-full object-cover border-2 border-primary"
-                                    />
+                                {/* Author */}
+                                <div className="flex items-center gap-5 border-t border-slate-100 pt-8 mt-auto">
+                                    <div className="relative">
+                                        <div className="absolute inset-0 bg-secondary rounded-full blur-md opacity-20 group-hover:opacity-40 transition-opacity"></div>
+                                        <img
+                                            src={testimonial.image}
+                                            alt={testimonial.name}
+                                            className="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md relative z-10"
+                                        />
+                                    </div>
                                     <div>
-                                        <h4 className="font-bold text-secondary">{testimonial.name}</h4>
-                                        <p className="text-sm text-gray-500">{testimonial.role}</p>
+                                        <h4 className="font-bold text-primary text-lg uppercase tracking-wide">{testimonial.name}</h4>
+                                        <p className="text-sm text-secondary font-medium tracking-wider">{testimonial.role}</p>
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
                         ))}
-                    </motion.div>
+                    </AnimatePresence>
                 </div>
 
-                {/* Gradient Fades for masking */}
-                <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none"></div>
-                <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none"></div>
+                {/* Controls */}
+                <div className="flex justify-center items-center gap-6 mt-16">
+                    <button
+                        onClick={prevTestimonial}
+                        className="w-14 h-14 rounded-full border-2 border-primary/20 flex items-center justify-center text-primary   transition-all duration-300 hover:shadow-lg"
+                    >
+                        <FaChevronLeft size={20} />
+                    </button>
+
+                    {/* Pagination Dots */}
+                    <div className="flex gap-3">
+                        {testimonials.map((_, index) => (
+                            <button
+                                key={index}
+                                onClick={() => setCurrentIndex(index)}
+                                className={`h-3 rounded-full transition-all duration-300 ${index === currentIndex ? 'w-10 bg-primary' : 'w-3 bg-primary/20 hover:bg-primary/40'}`}
+                            />
+                        ))}
+                    </div>
+
+                    <button
+                        onClick={nextTestimonial}
+                        className="w-14 h-14 rounded-full border-2 border-primary/20 flex items-center justify-center text-primary   transition-all duration-300 hover:shadow-lg"
+                    >
+                        <FaChevronRight size={20} />
+                    </button>
+                </div>
+
             </div>
         </Section>
     );
